@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="EunUozqG-Z_DK9cyEHZ6ms1K33tGoo4oZADhlvy0xmU" />
   <title>Smart Business Hub — Free Digital Card, QR Menu, Poster &amp; GST Invoice Maker</title>
   <meta name="description" content="मुफ़्त ऑनलाइन बिज़नेस टूल्स: तुरंत Digital Business Card, QR Menu Catalog, Social Media Poster और UPI QR वाला Invoice/Quotation बनाएँ। तेज़, आसान और बिना लॉगिन।" />
   <meta name="keywords" content="free invoice maker india, digital business card maker, qr menu generator, social media poster maker, quotation generator hindi, upi qr invoice" />
@@ -926,8 +927,15 @@
       const tag = $("cTag").value;
       const addr = $("cAddr").value;
       const phone = $("cPhone").value;
-      let text = `*${biz}*\n${tag}\n📍 ${addr}\n📞 ${phone}\n\n*हमारी सेवाएं:*\n`;
-      cardServices.forEach((s, i) => { text += `${i + 1}. ${s.name} — ${fmtINR(s.price)}\n`; });
+      let text = `*${biz}*
+${tag}
+📍 ${addr}
+📞 ${phone}
+
+*हमारी सेवाएं:*
+`;
+      cardServices.forEach((s, i) => { text += `${i + 1}. ${s.name} — ${fmtINR(s.price)}
+`; });
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
 
@@ -995,8 +1003,11 @@
 
     $("mCopyMenuBtn").addEventListener("click", () => {
       const shop = $("mShop").value;
-      let txt = `*${shop} — RATE LIST*\n------------------\n`;
-      menuItems.forEach((m, i) => { txt += `${i + 1}. ${m.name} : ${fmtINR(m.price)}\n`; });
+      let txt = `*${shop} — RATE LIST*
+------------------
+`;
+      menuItems.forEach((m, i) => { txt += `${i + 1}. ${m.name} : ${fmtINR(m.price)}
+`; });
       navigator.clipboard?.writeText(txt);
       showToast("मेनू लिस्ट कॉपी हो गई!");
     });
@@ -1064,7 +1075,13 @@
       ctx.font = "600 28px sans-serif";
       ctx.fillText(contact, 400, 690);
 
-      $("pCaptionOut").textContent = `🔥 ${head} — ${brand} पर!\n✨ ${sub}\n\nआज ही ऑर्डर या विज़िट करें!\n📞 ${contact}\n\n#Offer #Sale #LocalBusiness #BestDeal #IndiaBusiness #Trending`;
+      $("pCaptionOut").textContent = `🔥 ${head} — ${brand} पर!
+✨ ${sub}
+
+आज ही ऑर्डर या विज़िट करें!
+📞 ${contact}
+
+#Offer #Sale #LocalBusiness #BestDeal #IndiaBusiness #Trending`;
     }
 
     const drawPosterFast = () => requestAnimationFrame(drawPoster);
@@ -1221,11 +1238,18 @@
       const total = $("pGrandTotal").textContent;
       const rawPhone = $("custPhone").value.replace(/\D/g, "");
 
-      let lines = `*${docType} (${docNo})*\n*${bizName}*\nग्राहक: ${custName}\nदिनांक: ${todayStr}\n------------------\n`;
+      let lines = `*${docType} (${docNo})*
+*${bizName}*
+ग्राहक: ${custName}
+दिनांक: ${todayStr}
+------------------
+`;
       invItems.forEach((it, i) => {
-        if (it.name) lines += `${i + 1}. ${it.name} (${it.qty} x ₹${it.price}) = ₹${it.qty * it.price}\n`;
+        if (it.name) lines += `${i + 1}. ${it.name} (${it.qty} x ₹${it.price}) = ₹${it.qty * it.price}
+`;
       });
-      lines += `------------------\n*कुल राशि: ${total}*`;
+      lines += `------------------
+*कुल राशि: ${total}*`;
 
       const phoneParam = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
       const url = phoneParam ? `https://wa.me/${phoneParam}?text=${encodeURIComponent(lines)}` : `https://wa.me/?text=${encodeURIComponent(lines)}`;
